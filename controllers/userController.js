@@ -67,12 +67,11 @@ async function register(req, res, next) {
             return {user: newUser, welcomeTasks};
         });
         
-        let crsfToken = setJwtCookie(req, res, result.user)
+        let csrfToken  = setJwtCookie(req, res, result.user)
 
         res.status(201).json({
-            name: result.user.name,
-            email: result.user.email,
-            crsfToken
+            user: result.user,
+            csrfToken 
         });
         return;
 
@@ -108,12 +107,12 @@ async function logon(req, res) {
         });
     }
 
-    let crsfToken = setJwtCookie(req, res, user)
+    let csrfToken = setJwtCookie(req, res, user)
 
     res.status(200).json({
         name: user?.name,
         email: user?.email,
-        crsfToken
+        csrfToken 
     });
 }
 
@@ -157,7 +156,9 @@ async function show(req, res) {
 }
 
 function logoff(req, res) {
-    res.clearCookie("jwt", cookieFlags(req)).status(200).json({
+    res.clearCookie("jwt", cookieFlags(req));
+    
+    res.status(200).json({
         message: "Logged out"
     });
 }
