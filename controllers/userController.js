@@ -67,12 +67,12 @@ async function register(req, res, next) {
             return {user: newUser, welcomeTasks};
         });
         
-        let userToken = setJwtCookie(req, res, result.user)
+        let crsfToken = setJwtCookie(req, res, result.user)
 
         res.status(201).json({
-            name: result.name,
-            email: result.email,
-            userToken
+            name: result.user.name,
+            email: result.user.email,
+            crsfToken
         });
         return;
 
@@ -108,12 +108,12 @@ async function logon(req, res) {
         });
     }
 
-    let userToken = setJwtCookie(req, res, user)
+    let crsfToken = setJwtCookie(req, res, user)
 
     res.status(200).json({
         name: user?.name,
         email: user?.email,
-        userToken
+        crsfToken
     });
 }
 
@@ -124,7 +124,7 @@ async function show(req, res) {
         return res.status(400).json({ error: "Invalid user ID"});
     }
 
-    if (userId !== global.user_id) {
+    if (userId !== req.user.id) {
         return res.status(403).json({ error: "Forbidden" });
     }
 

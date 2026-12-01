@@ -9,8 +9,6 @@ const jwtMiddleware = require("./middleware/jwtMiddleware");
 const prisma = require("./db/prisma");
 const analyticsRouter = require("./routes/analyticsRoutes")
 
-
-
 app.set("trust proxy", 1);
 const helmet = require("helmet");
 const { xss } = require("express-xss-sanitizer");
@@ -23,19 +21,14 @@ app.use(
   }),
 );
 
+const cookieParser = require("cookie-parser");
+app.use(cookieParser());
+app.use(express.json());
 app.use(helmet());
 app.use(xss());
 
-
-
-app.use(express.json());
-
-global.user_id = null;
-
 app.use("/api", timeRouter);
 app.use("/api/users", userRouter);
-const cookieParser = require("cookie-parser");
-app.use(cookieParser());
 app.use("/api/tasks", jwtMiddleware, taskRouter);
 app.use("/api/analytics", jwtMiddleware, analyticsRouter)
 
