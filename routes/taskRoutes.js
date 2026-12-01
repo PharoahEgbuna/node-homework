@@ -1,9 +1,6 @@
 const express = require("express");
 const taskController = require("../controllers/taskController")
 const router = express.Router();
-const jwtMiddleware = require("../middleware/jwtMiddleware")
-
-router.use(jwtMiddleware);
 
 router.get("/", taskController.index);
 router.post("/", taskController.create);
