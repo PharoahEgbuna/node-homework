@@ -107,7 +107,6 @@ async function show(req, res, next) {
                 }
             }
         });
-
     } catch (err) {
         if (err.code === 'P2025') { 
             return res.status(404).json({ message: "The task was not found for that id." });
