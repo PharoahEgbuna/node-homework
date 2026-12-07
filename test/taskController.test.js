@@ -150,7 +150,6 @@ describe("testing task creation", () => {
         }); 
         req.user = { id: user2.id }; // valid user id, but no tasks for this user
         saveTaskId = saveData.tasks[0].id; // save the task id from user1's task
-        req.task = { id: saveTaskId.toString() }; // valid task id
         saveRes = httpMocks.createResponse({ eventEmitter: EventEmitter});
         await waitForRouteHandlerCompletion(index, req, saveRes);
         expect(saveRes.statusCode).toBe(404);
