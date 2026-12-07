@@ -60,7 +60,6 @@ describe("testing task creation", () => {
         try {
             await waitForRouteHandlerCompletion(create, req, saveRes);
         } catch (e) {
-            console.log("Caught error:", e);
             expect(e.name).toBe("PrismaClientKnownRequestError");
         }
     });
