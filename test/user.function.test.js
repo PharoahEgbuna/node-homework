@@ -39,11 +39,12 @@ describe("register a user ", () => {
   });
 
   it("49. You can logon as the newly registered user", async () => {
-    const loginRes = await agent.post("/api/users/login").send({
-      email: "jdeere@example.com",
-      password: "Pa$$word20"    
-    });
-    expect(loginRes.status).toBe(200);
+    const logUser = {
+        email: "jdeere@example.com",
+        password: "Pa$$word20",
+    }
+    const saveRes = await agent.post("/api/users/logon").send(logUser);
+    expect(saveRes.status).toBe(200);
   });
 
   it("50. Verify login status", async () => {
@@ -52,7 +53,7 @@ describe("register a user ", () => {
   });
 
   it("51. Logout the user", async () => {
-    const logoutRes = await agent.post("/api/users/logout");
+    const logoutRes = await agent.post("/api/users/logoff");
     expect(logoutRes.status).toBe(200);
   });
   
