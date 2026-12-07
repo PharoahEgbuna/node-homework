@@ -43,7 +43,7 @@ describe("register a user ", () => {
         email: "jdeere@example.com",
         password: "Pa$$word20",
     }
-    const saveRes = await agent.post("/api/users/logon").send(logUser);
+    saveRes = await agent.post("/api/users/logon").send(logUser);
     expect(saveRes.status).toBe(200);
   });
 
@@ -53,7 +53,12 @@ describe("register a user ", () => {
   });
 
   it("51. Logout the user", async () => {
-    const logoutRes = await agent.post("/api/users/logoff");
+    const token = saveRes.body.csrfToken; // Assuming the token is returned in the response body
+
+    const logoutRes = await agent
+        .post("/api/users/logoff")
+        .set("X-CSRF-TOKEN", token)
+
     expect(logoutRes.status).toBe(200);
   });
   
