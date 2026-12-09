@@ -62,6 +62,10 @@ async function index(req, res) {
         take: limit,
         orderBy: getOrderBy(req.query)
     });
+    
+    if (tasks.length === 0) {
+        return res.status(404).json({ message: "No tasks found for this user." });
+    }
 
     const totalTasks = await prisma.task.count({
         where: whereClause
@@ -107,7 +111,6 @@ async function show(req, res, next) {
                 }
             }
         });
-
     } catch (err) {
         if (err.code === 'P2025') { 
             return res.status(404).json({ message: "The task was not found for that id." });
