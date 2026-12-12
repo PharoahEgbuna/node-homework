@@ -3,7 +3,6 @@ const request = require("supertest");
 process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
 const prisma = require("../db/prisma");
 let agent;
-let saveRes;
 const { app, server } = require("../app");
 
 beforeAll(async () => {
@@ -19,7 +18,7 @@ afterAll(async () => {
 });
 
 describe("register a user ", () => {
-  let saveRes = null; // we'll declare this out here, so that we can reference it in several tests
+  let saveRes = null; 
   it("46. it creates the user entry", async () => {
     const newUser = {
       name: "John Deere",
@@ -53,7 +52,7 @@ describe("register a user ", () => {
   });
 
   it("51. Logout the user", async () => {
-    const token = saveRes.body.csrfToken; // Assuming the token is returned in the response body
+    const token = saveRes.body.csrfToken;
 
     const logoutRes = await agent
         .post("/api/users/logoff")
