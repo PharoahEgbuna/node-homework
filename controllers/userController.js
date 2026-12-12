@@ -5,6 +5,8 @@ const { userSchema } = require("../validation/userSchema");
 const prisma = require("../db/prisma");
 const { randomUUID } = require("crypto");
 const jwt = require("jsonwebtoken"); 
+const { StatusCodes } = require("http-status-codes")
+
 
 const cookieFlags = (req) => {
   return {
