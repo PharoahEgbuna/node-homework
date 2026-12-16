@@ -8,6 +8,8 @@ const errorHandler = require("./middleware/error-handler");
 const jwtMiddleware = require("./middleware/jwtMiddleware");
 const prisma = require("./db/prisma");
 const analyticsRouter = require("./routes/analyticsRoutes")
+const cors = require('cors');
+
 
 app.set("trust proxy", 1);
 const helmet = require("helmet");
@@ -23,7 +25,14 @@ app.use(
 
 const cookieParser = require("cookie-parser");
 app.use(cookieParser());
+app.use(cors({
+    origin: 'http://localhost:3001',
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.use(express.json( {limit: "1mb" }));
+
 app.use(helmet());
 app.use(xss());
 

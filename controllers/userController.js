@@ -136,61 +136,40 @@ async function googleLogon(req, res) {
         return res.status(400).json({ message: "Authorization code is required" });
     }
 
-    let ticket;
+    let tokens;
+
     try {
-        const { tokens } = await client.getToken({code, redirect_uri: process.env.GOOGLE_REDIRECT_URL});
-        client.setCredentials(tokens);
-        ticket = await client.verifyIdToken({
+        console.log("Starting Google token exchange...");
+        console.log("Client ID configured:", !!process.env.GOOGLE_CLIENT_ID);
+        console.log("Client Secret configured:", !!process.env.GOOGLE_CLIENT_SECRET);
+        console.log("Redirect URI:", process.env.GOOGLE_REDIRECT_URL);
+        console.log("Authorization code received:", !!code);
+
+        const result = await client.getToken({
+            code,
+            redirect_uri: process.env.GOOGLE_REDIRECT_URL
+        });
+
+        tokens = result.tokens;
+
+        console.log("Google token exchange successful");
+        console.log("ID token received:", !!tokens.id_token);
+
+        let ticket = await client.verifyIdToken({
             idToken: tokens.id_token,
-            audience: process.env.GOOGLE_CLIENT_ID,
+            audience: process.env.GOOGLE_CLIENT_ID
         });
+
+        console.log("Google ID token verification successful");
 
     } catch (err) {
-        console.error("Google authentication error:", err);
-        return res.status(401).json({ message: "Google authentication failed" });
-    }
+        console.error("Google authentication error:", err.message);
+        console.error("Google error code:", err.code);
+        console.error("Google error response:", err.response?.data);
 
-    try {
-        const payload = ticket.getPayload();
-
-        const email = String(payload.email).toLowerCase()
-        const name = String(payload.name).trim() || email;
-
-        let user = await prisma.user.findUnique({
-            where: { email },
+        return res.status(401).json({
+            message: "Google authentication failed"
         });
-
-        let newUser = false;
-
-        if (!user) {
-            // Create a new user if not found
-            newUser = true;
-            user = await prisma.user.create({
-                data: { name, email, hashedPassword: await hashPassword(placeHolderPassword) }, // Using placeholder password for Google users
-                select: { id: true, email: true, name: true }
-            });
-        }
-
-        const csrfToken = setJwtCookie(req, res, user);
-
-        if (newUser){ 
-            return res.status(201).json({
-                user: {
-                    name: user.name,
-                    email: user.email
-                },
-                csrfToken 
-            });
-        }
-
-        res.status(200).json({
-            name: user.name,
-            email: user.email,
-            csrfToken 
-        });
-    } catch (err) {
-        console.error("Error during Google logon:", err);
-        return res.status(500).json({ message: "Internal server error" });
     }
 }
 
