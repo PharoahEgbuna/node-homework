@@ -1,1 +1,7 @@
 Live render link: https://node-homework-192777.onrender.com/
+
+The extra feature I added was google logon using OAuth.
+When you cick on the 'Logon with Google' button you can choose from any of your saved email addresses to sign in without creating a password or user name.
+In addition, the analytics routes and functions were added as an optional feature in one of the previous weeks. 
+With the analytics routes an admin could view user with stats, search all database tasks, and pull analytics for a specific user. 
+These analtyics routes should be given a middlware that ensures the user attempting to access this information is an admin. 
