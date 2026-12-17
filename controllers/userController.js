@@ -123,6 +123,56 @@ async function register(req, res, next) {
     }
 }
 
+// async function googleLogon(req, res) {
+//     const client = new OAuth2Client(
+//         process.env.GOOGLE_CLIENT_ID, 
+//         process.env.GOOGLE_CLIENT_SECRET,
+//         process.env.GOOGLE_REDIRECT_URL
+//     );
+
+//     const { code } = req.body;
+
+//     if (!code) {
+//         return res.status(400).json({ message: "Authorization code is required" });
+//     }
+
+//     let tokens;
+
+//     try {
+//         console.log("Starting Google token exchange...");
+//         console.log("Client ID configured:", !!process.env.GOOGLE_CLIENT_ID);
+//         console.log("Client Secret configured:", !!process.env.GOOGLE_CLIENT_SECRET);
+//         console.log("Redirect URI:", process.env.GOOGLE_REDIRECT_URL);
+//         console.log("Authorization code received:", !!code);
+
+//         const result = await client.getToken({
+//             code,
+//             redirect_uri: process.env.GOOGLE_REDIRECT_URL
+//         });
+
+//         tokens = result.tokens;
+
+//         console.log("Google token exchange successful");
+//         console.log("ID token received:", !!tokens.id_token);
+
+//         let ticket = await client.verifyIdToken({
+//             idToken: tokens.id_token,
+//             audience: process.env.GOOGLE_CLIENT_ID
+//         });
+
+//         console.log("Google ID token verification successful");
+
+//     } catch (err) {
+//         console.error("Google authentication error:", err.message);
+//         console.error("Google error code:", err.code);
+//         console.error("Google error response:", err.response?.data);
+
+//         return res.status(401).json({
+//             message: "Google authentication failed"
+//         });
+//     }
+// }
+
 async function googleLogon(req, res) {
     const client = new OAuth2Client(
         process.env.GOOGLE_CLIENT_ID, 
